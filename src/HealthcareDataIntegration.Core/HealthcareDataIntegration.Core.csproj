@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!-- Include XML Schema files -->
+  <ItemGroup>
+    <Content Include="..\..\data\schemas\*.xsd">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>Data\Schemas\%(Filename)%(Extension)</Link>
+    </Content>
+    <Content Include="..\..\data\schemas\*.sch">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>Data\Schemas\%(Filename)%(Extension)</Link>
+    </Content>
+  </ItemGroup>
+
+  <!-- Include Sample XML files -->
+  <ItemGroup>
+    <Content Include="..\..\data\samples\*.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>Data\Samples\%(Filename)%(Extension)</Link>
+    </Content>
+  </ItemGroup>
+
+  <!-- Include XSLT Transform files -->
+  <ItemGroup>
+    <Content Include="..\..\data\xslt\transforms\*.xslt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>Data\XSLT\Transforms\%(Filename)%(Extension)</Link>
+    </Content>
+    <Content Include="..\..\data\xslt\common\*.xslt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>Data\XSLT\Common\%(Filename)%(Extension)</Link>
+    </Content>
+    <Content Include="..\..\data\xslt\validation\*.xslt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>Data\XSLT\Validation\%(Filename)%(Extension)</Link>
+    </Content>
+  </ItemGroup>
+
+</Project>

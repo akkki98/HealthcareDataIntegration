@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://hl7.org/fhir"
+           xmlns:fhir="http://hl7.org/fhir"
+           elementFormDefault="qualified">
+    
+    <!-- Root Bundle element for FHIR -->
+    <xs:element name="Bundle">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:string" minOccurs="0"/>
+                <xs:element name="type" type="fhir:BundleTypeCode"/>
+                <xs:element name="timestamp" type="xs:dateTime" minOccurs="0"/>
+                <xs:element name="total" type="xs:unsignedInt" minOccurs="0"/>
+                <xs:element name="entry" type="fhir:BundleEntryType" maxOccurs="unbounded" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    
+    <!-- Bundle Entry Type -->
+    <xs:complexType name="BundleEntryType">
+        <xs:sequence>
+            <xs:element name="fullUrl" type="xs:anyURI" minOccurs="0"/>
+            <xs:element name="resource" type="fhir:ResourceType"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Base Resource Type -->
+    <xs:complexType name="ResourceType">
+        <xs:choice>
+            <xs:element name="Patient" type="fhir:PatientType"/>
+            <xs:element name="DiagnosticReport" type="fhir:DiagnosticReportType"/>
+            <xs:element name="Observation" type="fhir:ObservationType"/>
+            <xs:element name="Organization" type="fhir:OrganizationType"/>
+            <xs:element name="Practitioner" type="fhir:PractitionerType"/>
+        </xs:choice>
+    </xs:complexType>
+    
+    <!-- Patient Resource Type -->
+    <xs:complexType name="PatientType">
+        <xs:sequence>
+            <xs:element name="id" type="xs:string"/>
+            <xs:element name="name" type="fhir:HumanNameType" maxOccurs="unbounded" minOccurs="0"/>
+            <xs:element name="gender" type="fhir:GenderCode" minOccurs="0"/>
+            <xs:element name="birthDate" type="xs:date" minOccurs="0"/>
+            <xs:element name="address" type="fhir:AddressType" maxOccurs="unbounded" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- DiagnosticReport Resource Type -->
+    <xs:complexType name="DiagnosticReportType">
+        <xs:sequence>
+            <xs:element name="id" type="xs:string"/>
+            <xs:element name="status" type="fhir:DiagnosticReportStatusCode"/>
+            <xs:element name="category" type="fhir:CodeableConceptType" maxOccurs="unbounded" minOccurs="0"/>
+            <xs:element name="code" type="fhir:CodeableConceptType"/>
+            <xs:element name="subject" type="fhir:ReferenceType"/>
+            <xs:element name="effectiveDateTime" type="xs:dateTime" minOccurs="0"/>
+            <xs:element name="issued" type="xs:dateTime" minOccurs="0"/>
+            <xs:element name="performer" type="fhir:ReferenceType" maxOccurs="unbounded" minOccurs="0"/>
+            <xs:element name="result" type="fhir:ReferenceType" maxOccurs="unbounded" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Observation Resource Type -->
+    <xs:complexType name="ObservationType">
+        <xs:sequence>
+            <xs:element name="id" type="xs:string"/>
+            <xs:element name="status" type="fhir:ObservationStatusCode"/>
+            <xs:element name="category" type="fhir:CodeableConceptType" maxOccurs="unbounded" minOccurs="0"/>
+            <xs:element name="code" type="fhir:CodeableConceptType"/>
+            <xs:element name="subject" type="fhir:ReferenceType"/>
+            <xs:element name="effectiveDateTime" type="xs:dateTime" minOccurs="0"/>
+            <xs:element name="valueQuantity" type="fhir:QuantityType" minOccurs="0"/>
+            <xs:element name="interpretation" type="fhir:CodeableConceptType" maxOccurs="unbounded" minOccurs="0"/>
+            <xs:element name="referenceRange" type="fhir:ReferenceRangeType" maxOccurs="unbounded" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Organization Resource Type -->
+    <xs:complexType name="OrganizationType">
+        <xs:sequence>
+            <xs:element name="id" type="xs:string"/>
+            <xs:element name="name" type="xs:string" minOccurs="0"/>
+            <xs:element name="type" type="fhir:CodeableConceptType" maxOccurs="unbounded" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Practitioner Resource Type -->
+    <xs:complexType name="PractitionerType">
+        <xs:sequence>
+            <xs:element name="id" type="xs:string"/>
+            <xs:element name="name" type="fhir:HumanNameType" maxOccurs="unbounded" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Common Types -->
+    <xs:complexType name="HumanNameType">
+        <xs:sequence>
+            <xs:element name="family" type="xs:string" minOccurs="0"/>
+            <xs:element name="given" type="xs:string" maxOccurs="unbounded" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:complexType name="AddressType">
+        <xs:sequence>
+            <xs:element name="line" type="xs:string" maxOccurs="unbounded" minOccurs="0"/>
+            <xs:element name="city" type="xs:string" minOccurs="0"/>
+            <xs:element name="state" type="xs:string" minOccurs="0"/>
+            <xs:element name="postalCode" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:complexType name="CodeableConceptType">
+        <xs:sequence>
+            <xs:element name="coding" type="fhir:CodingType" maxOccurs="unbounded" minOccurs="0"/>
+            <xs:element name="text" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:complexType name="CodingType">
+        <xs:sequence>
+            <xs:element name="system" type="xs:anyURI" minOccurs="0"/>
+            <xs:element name="code" type="xs:string" minOccurs="0"/>
+            <xs:element name="display" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:complexType name="ReferenceType">
+        <xs:sequence>
+            <xs:element name="reference" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:complexType name="QuantityType">
+        <xs:sequence>
+            <xs:element name="value" type="xs:decimal" minOccurs="0"/>
+            <xs:element name="unit" type="xs:string" minOccurs="0"/>
+            <xs:element name="system" type="xs:anyURI" minOccurs="0"/>
+            <xs:element name="code" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:complexType name="ReferenceRangeType">
+        <xs:sequence>
+            <xs:element name="low" type="fhir:QuantityType" minOccurs="0"/>
+            <xs:element name="high" type="fhir:QuantityType" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Enumerations -->
+    <xs:simpleType name="BundleTypeCode">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="document"/>
+            <xs:enumeration value="message"/>
+            <xs:enumeration value="transaction"/>
+            <xs:enumeration value="batch"/>
+            <xs:enumeration value="collection"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+    <xs:simpleType name="GenderCode">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="male"/>
+            <xs:enumeration value="female"/>
+            <xs:enumeration value="other"/>
+            <xs:enumeration value="unknown"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+    <xs:simpleType name="DiagnosticReportStatusCode">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="registered"/>
+            <xs:enumeration value="partial"/>
+            <xs:enumeration value="preliminary"/>
+            <xs:enumeration value="final"/>
+            <xs:enumeration value="amended"/>
+            <xs:enumeration value="corrected"/>
+            <xs:enumeration value="appended"/>
+            <xs:enumeration value="cancelled"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+    <xs:simpleType name="ObservationStatusCode">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="registered"/>
+            <xs:enumeration value="preliminary"/>
+            <xs:enumeration value="final"/>
+            <xs:enumeration value="amended"/>
+            <xs:enumeration value="corrected"/>
+            <xs:enumeration value="cancelled"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+</xs:schema>

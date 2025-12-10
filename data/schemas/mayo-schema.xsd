@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://mayoclinic.com/lab/results"
+           xmlns:mayo="http://mayoclinic.com/lab/results"
+           elementFormDefault="qualified">
+    
+    <!-- Root element for Mayo Clinic lab results -->
+    <xs:element name="LabResults">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="PatientInfo" type="mayo:PatientInfoType"/>
+                <xs:element name="OrderDetails" type="mayo:OrderDetailsType"/>
+                <xs:element name="ReportInfo" type="mayo:ReportInfoType"/>
+                <xs:element name="TestResults" type="mayo:TestResultsType"/>
+                <xs:element name="Comments" type="mayo:CommentsType" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    
+    <!-- Patient Information Type -->
+    <xs:complexType name="PatientInfoType">
+        <xs:sequence>
+            <xs:element name="MRN" type="xs:string"/>
+            <xs:element name="Demographics" type="mayo:DemographicsType"/>
+            <xs:element name="ContactInfo" type="mayo:ContactInfoType" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Demographics Type -->
+    <xs:complexType name="DemographicsType">
+        <xs:sequence>
+            <xs:element name="LastName" type="xs:string"/>
+            <xs:element name="FirstName" type="xs:string"/>
+            <xs:element name="MiddleName" type="xs:string" minOccurs="0"/>
+            <xs:element name="DOB" type="xs:date"/>
+            <xs:element name="Gender" type="mayo:GenderType"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Contact Information Type -->
+    <xs:complexType name="ContactInfoType">
+        <xs:sequence>
+            <xs:element name="Address" type="mayo:AddressType" minOccurs="0"/>
+            <xs:element name="Phone" type="xs:string" minOccurs="0"/>
+            <xs:element name="Email" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Address Type -->
+    <xs:complexType name="AddressType">
+        <xs:sequence>
+            <xs:element name="Street" type="xs:string"/>
+            <xs:element name="City" type="xs:string"/>
+            <xs:element name="State" type="xs:string"/>
+            <xs:element name="Zip" type="xs:string"/>
+            <xs:element name="Country" type="xs:string" default="USA"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Order Details Type -->
+    <xs:complexType name="OrderDetailsType">
+        <xs:sequence>
+            <xs:element name="OrderID" type="xs:string"/>
+            <xs:element name="OrderDateTime" type="xs:dateTime"/>
+            <xs:element name="CollectionDateTime" type="xs:dateTime"/>
+            <xs:element name="OrderingProvider" type="mayo:ProviderType"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Provider Type -->
+    <xs:complexType name="ProviderType">
+        <xs:sequence>
+            <xs:element name="ProviderID" type="xs:string"/>
+            <xs:element name="ProviderName" type="xs:string"/>
+            <xs:element name="Department" type="xs:string" minOccurs="0"/>
+            <xs:element name="Credentials" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Report Information Type -->
+    <xs:complexType name="ReportInfoType">
+        <xs:sequence>
+            <xs:element name="ReportID" type="xs:string"/>
+            <xs:element name="ReportDateTime" type="xs:dateTime"/>
+            <xs:element name="Status" type="mayo:ReportStatusType"/>
+            <xs:element name="Laboratory" type="xs:string"/>
+            <xs:element name="Version" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Test Results Type -->
+    <xs:complexType name="TestResultsType">
+        <xs:sequence>
+            <xs:element name="TestPanel" type="mayo:TestPanelType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Test Panel Type -->
+    <xs:complexType name="TestPanelType">
+        <xs:sequence>
+            <xs:element name="PanelCode" type="xs:string"/>
+            <xs:element name="PanelName" type="xs:string"/>
+            <xs:element name="Tests" type="mayo:TestsType"/>
+            <xs:element name="PanelComments" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Tests Type -->
+    <xs:complexType name="TestsType">
+        <xs:sequence>
+            <xs:element name="Test" type="mayo:TestType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Individual Test Type -->
+    <xs:complexType name="TestType">
+        <xs:sequence>
+            <xs:element name="TestCode" type="xs:string"/>
+            <xs:element name="TestName" type="xs:string"/>
+            <xs:element name="LOINC" type="xs:string" minOccurs="0"/>
+            <xs:element name="ResultValue" type="xs:string"/>
+            <xs:element name="Units" type="xs:string" minOccurs="0"/>
+            <xs:element name="Flag" type="mayo:FlagType" minOccurs="0"/>
+            <xs:element name="ReferenceInterval" type="xs:string" minOccurs="0"/>
+            <xs:element name="Method" type="xs:string" minOccurs="0"/>
+            <xs:element name="ResultStatus" type="mayo:ResultStatusType"/>
+            <xs:element name="TestComments" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Comments Type -->
+    <xs:complexType name="CommentsType">
+        <xs:sequence>
+            <xs:element name="Comment" type="mayo:CommentType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Individual Comment Type -->
+    <xs:complexType name="CommentType">
+        <xs:sequence>
+            <xs:element name="CommentText" type="xs:string"/>
+            <xs:element name="CommentType" type="mayo:CommentTypeEnum"/>
+            <xs:element name="CommentSource" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Gender enumeration -->
+    <xs:simpleType name="GenderType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Male"/>
+            <xs:enumeration value="Female"/>
+            <xs:enumeration value="Other"/>
+            <xs:enumeration value="Unknown"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+    <!-- Report Status enumeration -->
+    <xs:simpleType name="ReportStatusType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="FINAL"/>
+            <xs:enumeration value="PRELIMINARY"/>
+            <xs:enumeration value="CORRECTED"/>
+            <xs:enumeration value="AMENDED"/>
+            <xs:enumeration value="CANCELLED"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+    <!-- Flag enumeration -->
+    <xs:simpleType name="FlagType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="NORMAL"/>
+            <xs:enumeration value="HIGH"/>
+            <xs:enumeration value="LOW"/>
+            <xs:enumeration value="CRITICAL HIGH"/>
+            <xs:enumeration value="CRITICAL LOW"/>
+            <xs:enumeration value="ABNORMAL"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+    <!-- Result Status enumeration -->
+    <xs:simpleType name="ResultStatusType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="FINAL"/>
+            <xs:enumeration value="PRELIMINARY"/>
+            <xs:enumeration value="CORRECTED"/>
+            <xs:enumeration value="PENDING"/>
+            <xs:enumeration value="CANCELLED"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+    <!-- Comment Type enumeration -->
+    <xs:simpleType name="CommentTypeEnum">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="CLINICAL"/>
+            <xs:enumeration value="TECHNICAL"/>
+            <xs:enumeration value="INTERPRETIVE"/>
+            <xs:enumeration value="GENERAL"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+</xs:schema>

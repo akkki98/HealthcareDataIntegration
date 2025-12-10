@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://hl7.org/fhir"
+           xmlns="http://hl7.org/fhir"
+           elementFormDefault="qualified">
+    
+    <!-- Simplified FHIR Patient Resource Schema -->
+    
+    <xs:element name="Patient">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:string" minOccurs="0"/>
+                <xs:element name="identifier" type="IdentifierType" minOccurs="0" maxOccurs="unbounded"/>
+                <xs:element name="name" type="HumanNameType" minOccurs="0" maxOccurs="unbounded"/>
+                <xs:element name="gender" type="GenderType" minOccurs="0"/>
+                <xs:element name="birthDate" type="xs:date" minOccurs="0"/>
+                <xs:element name="address" type="AddressType" minOccurs="0" maxOccurs="unbounded"/>
+                <xs:element name="telecom" type="ContactPointType" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    
+    <xs:complexType name="IdentifierType">
+        <xs:sequence>
+            <xs:element name="system" type="xs:anyURI" minOccurs="0"/>
+            <xs:element name="value" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:complexType name="HumanNameType">
+        <xs:sequence>
+            <xs:element name="use" minOccurs="0">
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:enumeration value="usual"/>
+                        <xs:enumeration value="official"/>
+                        <xs:enumeration value="temp"/>
+                        <xs:enumeration value="nickname"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="family" type="xs:string" minOccurs="0"/>
+            <xs:element name="given" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:complexType name="AddressType">
+        <xs:sequence>
+            <xs:element name="use" minOccurs="0">
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:enumeration value="home"/>
+                        <xs:enumeration value="work"/>
+                        <xs:enumeration value="temp"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="line" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="city" type="xs:string" minOccurs="0"/>
+            <xs:element name="state" type="xs:string" minOccurs="0"/>
+            <xs:element name="postalCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="country" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:complexType name="ContactPointType">
+        <xs:sequence>
+            <xs:element name="system" minOccurs="0">
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:enumeration value="phone"/>
+                        <xs:enumeration value="email"/>
+                        <xs:enumeration value="fax"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="value" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:simpleType name="GenderType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="male"/>
+            <xs:enumeration value="female"/>
+            <xs:enumeration value="other"/>
+            <xs:enumeration value="unknown"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+</xs:schema>

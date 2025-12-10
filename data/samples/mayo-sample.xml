@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mayo:LabResults xmlns:mayo="http://mayoclinic.com/lab/results">
+    <mayo:PatientInfo>
+        <mayo:MRN>MAYO-123456</mayo:MRN>
+        <mayo:Demographics>
+            <mayo:LastName>Johnson</mayo:LastName>
+            <mayo:FirstName>Robert</mayo:FirstName>
+            <mayo:MiddleName>James</mayo:MiddleName>
+            <mayo:DOB>1960-11-05</mayo:DOB>
+            <mayo:Gender>Male</mayo:Gender>
+        </mayo:Demographics>
+        <mayo:ContactInfo>
+            <mayo:Address>
+                <mayo:Street>321 Elm Street</mayo:Street>
+                <mayo:City>Rochester</mayo:City>
+                <mayo:State>MN</mayo:State>
+                <mayo:Zip>55905</mayo:Zip>
+            </mayo:Address>
+            <mayo:Phone>507-555-0123</mayo:Phone>
+        </mayo:ContactInfo>
+    </mayo:PatientInfo>
+    
+    <mayo:OrderDetails>
+        <mayo:OrderID>MAYO-ORD-789123</mayo:OrderID>
+        <mayo:OrderDateTime>2024-12-08T09:15:00Z</mayo:OrderDateTime>
+        <mayo:CollectionDateTime>2024-12-08T11:00:00Z</mayo:CollectionDateTime>
+        <mayo:OrderingProvider>
+            <mayo:ProviderID>MAYO-PROV-456</mayo:ProviderID>
+            <mayo:ProviderName>Dr. Lisa Anderson, MD</mayo:ProviderName>
+            <mayo:Department>Internal Medicine</mayo:Department>
+        </mayo:OrderingProvider>
+    </mayo:OrderDetails>
+    
+    <mayo:ReportInfo>
+        <mayo:ReportID>RPT-MAYO-2024-5678</mayo:ReportID>
+        <mayo:ReportDateTime>2024-12-10T13:22:00Z</mayo:ReportDateTime>
+        <mayo:Status>FINAL</mayo:Status>
+        <mayo:Laboratory>Mayo Medical Laboratories</mayo:Laboratory>
+    </mayo:ReportInfo>
+    
+    <mayo:TestResults>
+        <mayo:TestPanel>
+            <mayo:PanelCode>THYROID</mayo:PanelCode>
+            <mayo:PanelName>Thyroid Function Panel</mayo:PanelName>
+            <mayo:Tests>
+                <mayo:Test>
+                    <mayo:TestCode>TSH</mayo:TestCode>
+                    <mayo:TestName>Thyroid Stimulating Hormone</mayo:TestName>
+                    <mayo:LOINC>3016-3</mayo:LOINC>
+                    <mayo:ResultValue>3.45</mayo:ResultValue>
+                    <mayo:Units>mIU/L</mayo:Units>
+                    <mayo:Flag>NORMAL</mayo:Flag>
+                    <mayo:ReferenceInterval>0.27-4.20 mIU/L</mayo:ReferenceInterval>
+                    <mayo:Method>Immunochemiluminometric assay</mayo:Method>
+                    <mayo:ResultStatus>FINAL</mayo:ResultStatus>
+                </mayo:Test>
+                
+                <mayo:Test>
+                    <mayo:TestCode>T4FREE</mayo:TestCode>
+                    <mayo:TestName>Thyroxine (T4), Free</mayo:TestName>
+                    <mayo:LOINC>3024-7</mayo:LOINC>
+                    <mayo:ResultValue>1.1</mayo:ResultValue>
+                    <mayo:Units>ng/dL</mayo:Units>
+                    <mayo:Flag>NORMAL</mayo:Flag>
+                    <mayo:ReferenceInterval>0.93-1.70 ng/dL</mayo:ReferenceInterval>
+                    <mayo:Method>Immunochemiluminometric assay</mayo:Method>
+                    <mayo:ResultStatus>FINAL</mayo:ResultStatus>
+                </mayo:Test>
+                
+                <mayo:Test>
+                    <mayo:TestCode>T3FREE</mayo:TestCode>
+                    <mayo:TestName>Triiodothyronine (T3), Free</mayo:TestName>
+                    <mayo:LOINC>3051-0</mayo:LOINC>
+                    <mayo:ResultValue>2.8</mayo:ResultValue>
+                    <mayo:Units>pg/mL</mayo:Units>
+                    <mayo:Flag>LOW</mayo:Flag>
+                    <mayo:ReferenceInterval>3.1-6.8 pg/mL</mayo:ReferenceInterval>
+                    <mayo:Method>Immunochemiluminometric assay</mayo:Method>
+                    <mayo:ResultStatus>FINAL</mayo:ResultStatus>
+                </mayo:Test>
+            </mayo:Tests>
+        </mayo:TestPanel>
+        
+        <mayo:TestPanel>
+            <mayo:PanelCode>METAB</mayo:PanelCode>
+            <mayo:PanelName>Comprehensive Metabolic Panel</mayo:PanelName>
+            <mayo:Tests>
+                <mayo:Test>
+                    <mayo:TestCode>GLU</mayo:TestCode>
+                    <mayo:TestName>Glucose</mayo:TestName>
+                    <mayo:LOINC>2345-7</mayo:LOINC>
+                    <mayo:ResultValue>95</mayo:ResultValue>
+                    <mayo:Units>mg/dL</mayo:Units>
+                    <mayo:Flag>NORMAL</mayo:Flag>
+                    <mayo:ReferenceInterval>74-106 mg/dL</mayo:ReferenceInterval>
+                    <mayo:Method>Enzymatic</mayo:Method>
+                    <mayo:ResultStatus>FINAL</mayo:ResultStatus>
+                </mayo:Test>
+                
+                <mayo:Test>
+                    <mayo:TestCode>CREATININE</mayo:TestCode>
+                    <mayo:TestName>Creatinine</mayo:TestName>
+                    <mayo:LOINC>2160-0</mayo:LOINC>
+                    <mayo:ResultValue>1.2</mayo:ResultValue>
+                    <mayo:Units>mg/dL</mayo:Units>
+                    <mayo:Flag>NORMAL</mayo:Flag>
+                    <mayo:ReferenceInterval>0.84-1.21 mg/dL</mayo:ReferenceInterval>
+                    <mayo:Method>Enzymatic</mayo:Method>
+                    <mayo:ResultStatus>FINAL</mayo:ResultStatus>
+                </mayo:Test>
+            </mayo:Tests>
+        </mayo:TestPanel>
+    </mayo:TestResults>
+    
+    <mayo:Comments>
+        <mayo:Comment>
+            <mayo:CommentText>Free T3 is slightly below normal range. Consider clinical correlation and possible repeat testing in 4-6 weeks.</mayo:CommentText>
+            <mayo:CommentType>CLINICAL</mayo:CommentType>
+        </mayo:Comment>
+    </mayo:Comments>
+</mayo:LabResults>

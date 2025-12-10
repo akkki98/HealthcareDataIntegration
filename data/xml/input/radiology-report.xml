@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RadiologyReport xmlns="http://radiology.org/reports/v1">
+    <ReportHeader>
+        <ReportID>RAD-2024-CT-001</ReportID>
+        <ExamDate>2024-12-09</ExamDate>
+        <ReportDate>2024-12-10</ReportDate>
+        <Status>Final</Status>
+    </ReportHeader>
+    <Patient>
+        <PatientID>P789012</PatientID>
+        <Name>
+            <First>David</First>
+            <Last>Thompson</Last>
+        </Name>
+        <DOB>1955-07-14</DOB>
+        <Gender>M</Gender>
+    </Patient>
+    <ReferringPhysician>
+        <Name>Dr. Lisa Anderson</Name>
+        <NPI>4444555566</NPI>
+        <Department>Pulmonology</Department>
+    </ReferringPhysician>
+    <ExamInformation>
+        <ExamType>CT Chest with Contrast</ExamType>
+        <ExamCode>CT-CHEST-C</ExamCode>
+        <Modality>CT</Modality>
+        <BodyRegion>Chest</BodyRegion>
+        <Contrast>Yes</Contrast>
+        <ContrastAgent>Iohexol 300mg/mL</ContrastAgent>
+    </ExamInformation>
+    <ClinicalIndication>
+        <Reason>Evaluation of persistent cough and chest pain</Reason>
+        <ClinicalHistory>60-day history of productive cough, no fever</ClinicalHistory>
+    </ClinicalIndication>
+    <Findings>
+        <Finding>
+            <Location>Lungs</Location>
+            <Description>Both lungs are clear. No evidence of consolidation, mass, or nodule.</Description>
+        </Finding>
+        <Finding>
+            <Location>Mediastinum</Location>
+            <Description>Mediastinal contours are normal. No lymphadenopathy.</Description>
+        </Finding>
+        <Finding>
+            <Location>Pleura</Location>
+            <Description>No pleural effusion or pneumothorax.</Description>
+        </Finding>
+        <Finding>
+            <Location>Heart</Location>
+            <Description>Heart size is normal. No pericardial effusion.</Description>
+        </Finding>
+    </Findings>
+    <Impression>
+        <Summary>Normal CT chest examination. No acute findings.</Summary>
+        <Recommendations>Clinical correlation recommended. Follow-up as clinically indicated.</Recommendations>
+    </Impression>
+    <RadiologyStaff>
+        <Radiologist>
+            <Name>Dr. James Patterson</Name>
+            <NPI>7777888899</NPI>
+            <Signature>Electronically signed on 2024-12-10 at 10:30 AM</Signature>
+        </Radiologist>
+    </RadiologyStaff>
+</RadiologyReport>

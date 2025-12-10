@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<labcorp:LabReport xmlns:labcorp="http://labcorp.com/lab/results">
+    <labcorp:ReportHeader>
+        <labcorp:ReportId>LC-20241210-001</labcorp:ReportId>
+        <labcorp:AccessionNumber>LC123456789</labcorp:AccessionNumber>
+        <labcorp:ReportDate>2024-12-10T16:45:00Z</labcorp:ReportDate>
+        <labcorp:LabLocation>LabCorp Burlington, NC</labcorp:LabLocation>
+    </labcorp:ReportHeader>
+    
+    <labcorp:PatientInformation>
+        <labcorp:PatientId>LC-PAT-456789</labcorp:PatientId>
+        <labcorp:Name>
+            <labcorp:Last>Smith</labcorp:Last>
+            <labcorp:First>Jane</labcorp:First>
+            <labcorp:Middle>Marie</labcorp:Middle>
+        </labcorp:Name>
+        <labcorp:DateOfBirth>1975-08-22</labcorp:DateOfBirth>
+        <labcorp:Sex>Female</labcorp:Sex>
+        <labcorp:Address>
+            <labcorp:Line1>789 Oak Avenue</labcorp:Line1>
+            <labcorp:City>Springfield</labcorp:City>
+            <labcorp:State>IL</labcorp:State>
+            <labcorp:PostalCode>62701</labcorp:PostalCode>
+        </labcorp:Address>
+    </labcorp:PatientInformation>
+    
+    <labcorp:OrderInformation>
+        <labcorp:OrderNumber>ORD-LC-987654</labcorp:OrderNumber>
+        <labcorp:OrderDate>2024-12-09T10:00:00Z</labcorp:OrderDate>
+        <labcorp:CollectionDate>2024-12-09T14:30:00Z</labcorp:CollectionDate>
+        <labcorp:OrderingPhysician>
+            <labcorp:Id>PHYS-LC-001</labcorp:Id>
+            <labcorp:Name>Dr. Michael Brown</labcorp:Name>
+            <labcorp:NPI>9876543210</labcorp:NPI>
+        </labcorp:OrderingPhysician>
+    </labcorp:OrderInformation>
+    
+    <labcorp:Results>
+        <labcorp:Test>
+            <labcorp:TestCode>LIPID</labcorp:TestCode>
+            <labcorp:TestDescription>Lipid Panel</labcorp:TestDescription>
+            <labcorp:CPTCode>80061</labcorp:CPTCode>
+            <labcorp:LOINCCode>57698-3</labcorp:LOINCCode>
+            <labcorp:Result>See individual components</labcorp:Result>
+            <labcorp:Status>Final</labcorp:Status>
+        </labcorp:Test>
+        
+        <labcorp:Test>
+            <labcorp:TestCode>CHOL</labcorp:TestCode>
+            <labcorp:TestDescription>Total Cholesterol</labcorp:TestDescription>
+            <labcorp:CPTCode>82465</labcorp:CPTCode>
+            <labcorp:LOINCCode>2093-3</labcorp:LOINCCode>
+            <labcorp:Result>220</labcorp:Result>
+            <labcorp:Unit>mg/dL</labcorp:Unit>
+            <labcorp:Flag>High</labcorp:Flag>
+            <labcorp:NormalRange>&lt; 200 mg/dL</labcorp:NormalRange>
+            <labcorp:Method>Enzymatic</labcorp:Method>
+            <labcorp:Status>Final</labcorp:Status>
+        </labcorp:Test>
+        
+        <labcorp:Test>
+            <labcorp:TestCode>TRIG</labcorp:TestCode>
+            <labcorp:TestDescription>Triglycerides</labcorp:TestDescription>
+            <labcorp:CPTCode>84478</labcorp:CPTCode>
+            <labcorp:LOINCCode>2571-8</labcorp:LOINCCode>
+            <labcorp:Result>145</labcorp:Result>
+            <labcorp:Unit>mg/dL</labcorp:Unit>
+            <labcorp:Flag>Normal</labcorp:Flag>
+            <labcorp:NormalRange>&lt; 150 mg/dL</labcorp:NormalRange>
+            <labcorp:Method>Enzymatic</labcorp:Method>
+            <labcorp:Status>Final</labcorp:Status>
+        </labcorp:Test>
+        
+        <labcorp:Test>
+            <labcorp:TestCode>HDL</labcorp:TestCode>
+            <labcorp:TestDescription>HDL Cholesterol</labcorp:TestDescription>
+            <labcorp:CPTCode>83718</labcorp:CPTCode>
+            <labcorp:LOINCCode>2085-9</labcorp:LOINCCode>
+            <labcorp:Result>45</labcorp:Result>
+            <labcorp:Unit>mg/dL</labcorp:Unit>
+            <labcorp:Flag>Normal</labcorp:Flag>
+            <labcorp:NormalRange>&gt; 40 mg/dL</labcorp:NormalRange>
+            <labcorp:Method>Direct</labcorp:Method>
+            <labcorp:Status>Final</labcorp:Status>
+        </labcorp:Test>
+        
+        <labcorp:Test>
+            <labcorp:TestCode>LDL</labcorp:TestCode>
+            <labcorp:TestDescription>LDL Cholesterol (Calculated)</labcorp:TestDescription>
+            <labcorp:CPTCode>83721</labcorp:CPTCode>
+            <labcorp:LOINCCode>18262-6</labcorp:LOINCCode>
+            <labcorp:Result>146</labcorp:Result>
+            <labcorp:Unit>mg/dL</labcorp:Unit>
+            <labcorp:Flag>High</labcorp:Flag>
+            <labcorp:NormalRange>&lt; 130 mg/dL</labcorp:NormalRange>
+            <labcorp:Method>Calculated</labcorp:Method>
+            <labcorp:Status>Final</labcorp:Status>
+        </labcorp:Test>
+    </labcorp:Results>
+</labcorp:LabReport>

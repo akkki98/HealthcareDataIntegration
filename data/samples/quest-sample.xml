@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<quest:LabResults xmlns:quest="http://quest.com/lab/results">
+    <quest:LabResult>
+        <quest:ResultId>QST-2024-001234</quest:ResultId>
+        <quest:PatientId>PAT-789456</quest:PatientId>
+        <quest:Patient>
+            <quest:FirstName>John</quest:FirstName>
+            <quest:LastName>Doe</quest:LastName>
+            <quest:DateOfBirth>1985-03-15</quest:DateOfBirth>
+            <quest:Gender>M</quest:Gender>
+            <quest:Address>
+                <quest:Street>123 Main St</quest:Street>
+                <quest:City>Anytown</quest:City>
+                <quest:State>CA</quest:State>
+                <quest:ZipCode>90210</quest:ZipCode>
+                <quest:Country>USA</quest:Country>
+            </quest:Address>
+            <quest:Phone>555-123-4567</quest:Phone>
+        </quest:Patient>
+        <quest:OrderingProvider>
+            <quest:ProviderId>PROV-001</quest:ProviderId>
+            <quest:Name>Dr. Sarah Johnson</quest:Name>
+            <quest:NPI>1234567890</quest:NPI>
+            <quest:Address>
+                <quest:Street>456 Medical Center Dr</quest:Street>
+                <quest:City>Anytown</quest:City>
+                <quest:State>CA</quest:State>
+                <quest:ZipCode>90210</quest:ZipCode>
+                <quest:Country>USA</quest:Country>
+            </quest:Address>
+        </quest:OrderingProvider>
+        <quest:CollectionDate>2024-12-09T08:30:00Z</quest:CollectionDate>
+        <quest:ReportDate>2024-12-10T14:15:00Z</quest:ReportDate>
+        <quest:TestCode>CBC-AUTO</quest:TestCode>
+        <quest:TestName>Complete Blood Count with Differential</quest:TestName>
+        <quest:TestResults>
+            <quest:Test>
+                <quest:TestName>Hemoglobin</quest:TestName>
+                <quest:LoincCode>718-7</quest:LoincCode>
+                <quest:Value>14.2</quest:Value>
+                <quest:Units>g/dL</quest:Units>
+                <quest:Flag>N</quest:Flag>
+                <quest:ReferenceRange>
+                    <quest:Low>12.0</quest:Low>
+                    <quest:High>16.0</quest:High>
+                    <quest:Text>12.0-16.0 g/dL</quest:Text>
+                </quest:ReferenceRange>
+                <quest:Status>Final</quest:Status>
+            </quest:Test>
+            <quest:Test>
+                <quest:TestName>Hematocrit</quest:TestName>
+                <quest:LoincCode>4544-3</quest:LoincCode>
+                <quest:Value>42.1</quest:Value>
+                <quest:Units>%</quest:Units>
+                <quest:Flag>N</quest:Flag>
+                <quest:ReferenceRange>
+                    <quest:Low>36.0</quest:Low>
+                    <quest:High>46.0</quest:High>
+                    <quest:Text>36.0-46.0 %</quest:Text>
+                </quest:ReferenceRange>
+                <quest:Status>Final</quest:Status>
+            </quest:Test>
+            <quest:Test>
+                <quest:TestName>White Blood Cell Count</quest:TestName>
+                <quest:LoincCode>6690-2</quest:LoincCode>
+                <quest:Value>11.5</quest:Value>
+                <quest:Units>K/uL</quest:Units>
+                <quest:Flag>H</quest:Flag>
+                <quest:ReferenceRange>
+                    <quest:Low>4.0</quest:Low>
+                    <quest:High>10.0</quest:High>
+                    <quest:Text>4.0-10.0 K/uL</quest:Text>
+                </quest:ReferenceRange>
+                <quest:Status>Final</quest:Status>
+            </quest:Test>
+            <quest:Test>
+                <quest:TestName>Platelet Count</quest:TestName>
+                <quest:LoincCode>777-3</quest:LoincCode>
+                <quest:Value>285</quest:Value>
+                <quest:Units>K/uL</quest:Units>
+                <quest:Flag>N</quest:Flag>
+                <quest:ReferenceRange>
+                    <quest:Low>150</quest:Low>
+                    <quest:High>450</quest:High>
+                    <quest:Text>150-450 K/uL</quest:Text>
+                </quest:ReferenceRange>
+                <quest:Status>Final</quest:Status>
+            </quest:Test>
+        </quest:TestResults>
+        <quest:Comments>Slightly elevated WBC count. Recommend follow-up if symptoms persist.</quest:Comments>
+    </quest:LabResult>
+</quest:LabResults>

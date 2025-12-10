@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuestLabReport xmlns="http://quest.com/lab/v1">
+    <ReportHeader>
+        <ReportID>QUEST-2024-001</ReportID>
+        <ReportDate>2024-12-10T10:30:00</ReportDate>
+        <LabSystem>Quest Diagnostics</LabSystem>
+        <FacilityID>QUEST-LAB-001</FacilityID>
+    </ReportHeader>
+    <Patient>
+        <PatientID>P123456</PatientID>
+        <FirstName>John</FirstName>
+        <LastName>Doe</LastName>
+        <DateOfBirth>1980-05-15</DateOfBirth>
+        <Gender>M</Gender>
+        <SSN>123-45-6789</SSN>
+        <Address>
+            <Street>123 Main Street</Street>
+            <City>Boston</City>
+            <State>MA</State>
+            <ZipCode>02101</ZipCode>
+        </Address>
+    </Patient>
+    <OrderingPhysician>
+        <PhysicianID>DOC001</PhysicianID>
+        <Name>Dr. Sarah Johnson</Name>
+        <NPI>1234567890</NPI>
+        <Specialty>Internal Medicine</Specialty>
+    </OrderingPhysician>
+    <Tests>
+        <Test>
+            <TestCode>CBC</TestCode>
+            <TestName>Complete Blood Count</TestName>
+            <CollectionDate>2024-12-09T08:00:00</CollectionDate>
+            <ResultDate>2024-12-09T15:30:00</ResultDate>
+            <Results>
+                <Result>
+                    <Component>WBC</Component>
+                    <Value>7.5</Value>
+                    <Unit>K/uL</Unit>
+                    <ReferenceRange>4.5-11.0</ReferenceRange>
+                    <Status>Normal</Status>
+                </Result>
+                <Result>
+                    <Component>RBC</Component>
+                    <Value>4.8</Value>
+                    <Unit>M/uL</Unit>
+                    <ReferenceRange>4.5-5.5</ReferenceRange>
+                    <Status>Normal</Status>
+                </Result>
+                <Result>
+                    <Component>Hemoglobin</Component>
+                    <Value>14.5</Value>
+                    <Unit>g/dL</Unit>
+                    <ReferenceRange>13.5-17.5</ReferenceRange>
+                    <Status>Normal</Status>
+                </Result>
+                <Result>
+                    <Component>Hematocrit</Component>
+                    <Value>42.5</Value>
+                    <Unit>%</Unit>
+                    <ReferenceRange>38.8-50.0</ReferenceRange>
+                    <Status>Normal</Status>
+                </Result>
+                <Result>
+                    <Component>Platelets</Component>
+                    <Value>250</Value>
+                    <Unit>K/uL</Unit>
+                    <ReferenceRange>150-400</ReferenceRange>
+                    <Status>Normal</Status>
+                </Result>
+            </Results>
+        </Test>
+    </Tests>
+</QuestLabReport>

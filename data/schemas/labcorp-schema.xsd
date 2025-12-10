@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://labcorp.com/lab/results"
+           xmlns:labcorp="http://labcorp.com/lab/results"
+           elementFormDefault="qualified">
+    
+    <!-- Root element for LabCorp lab results -->
+    <xs:element name="LabReport">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="ReportHeader" type="labcorp:ReportHeaderType"/>
+                <xs:element name="PatientInformation" type="labcorp:PatientInfoType"/>
+                <xs:element name="OrderInformation" type="labcorp:OrderInfoType"/>
+                <xs:element name="Results" type="labcorp:ResultsType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    
+    <!-- Report Header Type -->
+    <xs:complexType name="ReportHeaderType">
+        <xs:sequence>
+            <xs:element name="ReportId" type="xs:string"/>
+            <xs:element name="AccessionNumber" type="xs:string"/>
+            <xs:element name="ReportDate" type="xs:dateTime"/>
+            <xs:element name="LabLocation" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Patient Information Type -->
+    <xs:complexType name="PatientInfoType">
+        <xs:sequence>
+            <xs:element name="PatientId" type="xs:string"/>
+            <xs:element name="Name" type="labcorp:NameType"/>
+            <xs:element name="DateOfBirth" type="xs:date"/>
+            <xs:element name="Sex" type="labcorp:SexType"/>
+            <xs:element name="Address" type="labcorp:AddressType" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Name Type -->
+    <xs:complexType name="NameType">
+        <xs:sequence>
+            <xs:element name="Last" type="xs:string"/>
+            <xs:element name="First" type="xs:string"/>
+            <xs:element name="Middle" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Address Type -->
+    <xs:complexType name="AddressType">
+        <xs:sequence>
+            <xs:element name="Line1" type="xs:string"/>
+            <xs:element name="Line2" type="xs:string" minOccurs="0"/>
+            <xs:element name="City" type="xs:string"/>
+            <xs:element name="State" type="xs:string"/>
+            <xs:element name="PostalCode" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Order Information Type -->
+    <xs:complexType name="OrderInfoType">
+        <xs:sequence>
+            <xs:element name="OrderNumber" type="xs:string"/>
+            <xs:element name="OrderDate" type="xs:dateTime"/>
+            <xs:element name="CollectionDate" type="xs:dateTime"/>
+            <xs:element name="OrderingPhysician" type="labcorp:PhysicianType"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Physician Type -->
+    <xs:complexType name="PhysicianType">
+        <xs:sequence>
+            <xs:element name="Id" type="xs:string"/>
+            <xs:element name="Name" type="xs:string"/>
+            <xs:element name="NPI" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Results Type -->
+    <xs:complexType name="ResultsType">
+        <xs:sequence>
+            <xs:element name="Test" type="labcorp:TestType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Test Type -->
+    <xs:complexType name="TestType">
+        <xs:sequence>
+            <xs:element name="TestCode" type="xs:string"/>
+            <xs:element name="TestDescription" type="xs:string"/>
+            <xs:element name="CPTCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="LOINCCode" type="xs:string" minOccurs="0"/>
+            <xs:element name="Result" type="xs:string"/>
+            <xs:element name="Unit" type="xs:string" minOccurs="0"/>
+            <xs:element name="Flag" type="labcorp:ResultFlagType" minOccurs="0"/>
+            <xs:element name="NormalRange" type="xs:string" minOccurs="0"/>
+            <xs:element name="Method" type="xs:string" minOccurs="0"/>
+            <xs:element name="Status" type="labcorp:StatusType"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Sex enumeration -->
+    <xs:simpleType name="SexType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Male"/>
+            <xs:enumeration value="Female"/>
+            <xs:enumeration value="Unknown"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+    <!-- Result Flag enumeration -->
+    <xs:simpleType name="ResultFlagType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Normal"/>
+            <xs:enumeration value="High"/>
+            <xs:enumeration value="Low"/>
+            <xs:enumeration value="Critical High"/>
+            <xs:enumeration value="Critical Low"/>
+            <xs:enumeration value="Abnormal"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+    <!-- Status enumeration -->
+    <xs:simpleType name="StatusType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Final"/>
+            <xs:enumeration value="Preliminary"/>
+            <xs:enumeration value="Corrected"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+</xs:schema>

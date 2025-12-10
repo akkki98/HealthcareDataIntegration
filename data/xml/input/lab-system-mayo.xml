@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MayoLabResults xmlns="http://mayo.edu/labs/v3">
+    <ReportMetadata>
+        <ReportNumber>MAYO-2024-5678</ReportNumber>
+        <ReportTimestamp>2024-12-10T11:45:00Z</ReportTimestamp>
+        <ReportType>Specialized Diagnostic</ReportType>
+        <Status>Verified</Status>
+    </ReportMetadata>
+    <PatientDemographics>
+        <PatientIdentifier>
+            <IDType>MRN</IDType>
+            <IDValue>MAYO-345678</IDValue>
+        </PatientIdentifier>
+        <Demographics>
+            <FirstName>Robert</FirstName>
+            <MiddleName>James</MiddleName>
+            <LastName>Williams</LastName>
+            <DOB>1965-03-10</DOB>
+            <Gender>Male</Gender>
+        </Demographics>
+    </PatientDemographics>
+    <ClinicalProvider>
+        <ProviderID>MAYO-DOC-123</ProviderID>
+        <ProviderName>Dr. Emily Rodriguez</ProviderName>
+        <ProviderNPI>5555666677</ProviderNPI>
+        <ProviderSpecialty>Endocrinology</ProviderSpecialty>
+    </ClinicalProvider>
+    <DiagnosticTests>
+        <TestPanel>
+            <PanelID>THYROID-FUNC</PanelID>
+            <PanelDescription>Thyroid Function Panel</PanelDescription>
+            <SpecimenCollectionDate>2024-12-08T09:15:00</SpecimenCollectionDate>
+            <AnalysisCompletionDate>2024-12-09T16:20:00</AnalysisCompletionDate>
+            <TestComponents>
+                <Component>
+                    <TestCode>TSH</TestCode>
+                    <TestDescription>Thyroid Stimulating Hormone</TestDescription>
+                    <ResultValue>2.5</ResultValue>
+                    <ResultUnits>mIU/L</ResultUnits>
+                    <NormalRange>0.4-4.0</NormalRange>
+                    <InterpretationFlag>NORMAL</InterpretationFlag>
+                </Component>
+                <Component>
+                    <TestCode>T4-FREE</TestCode>
+                    <TestDescription>Free T4</TestDescription>
+                    <ResultValue>1.2</ResultValue>
+                    <ResultUnits>ng/dL</ResultUnits>
+                    <NormalRange>0.8-1.8</NormalRange>
+                    <InterpretationFlag>NORMAL</InterpretationFlag>
+                </Component>
+                <Component>
+                    <TestCode>T3-FREE</TestCode>
+                    <TestDescription>Free T3</TestDescription>
+                    <ResultValue>3.2</ResultValue>
+                    <ResultUnits>pg/mL</ResultUnits>
+                    <NormalRange>2.3-4.2</NormalRange>
+                    <InterpretationFlag>NORMAL</InterpretationFlag>
+                </Component>
+            </TestComponents>
+        </TestPanel>
+    </DiagnosticTests>
+    <ClinicalNotes>
+        <Note>All thyroid function tests within normal limits</Note>
+        <Note>No evidence of thyroid dysfunction</Note>
+    </ClinicalNotes>
+</MayoLabResults>

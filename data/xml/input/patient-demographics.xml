@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PatientDemographics xmlns="http://hospital.org/demographics/v1">
+    <Header>
+        <RecordID>DEMO-2024-001</RecordID>
+        <RecordDate>2024-12-10</RecordDate>
+        <Source>Hospital Registration System</Source>
+    </Header>
+    <Patient>
+        <Identifiers>
+            <MRN>HOS-MRN-556677</MRN>
+            <SSN>987-65-4321</SSN>
+            <ExternalID system="StateRegistry">MA-PATIENT-123456</ExternalID>
+        </Identifiers>
+        <PersonalInfo>
+            <Name>
+                <FirstName>Maria</FirstName>
+                <MiddleName>Elena</MiddleName>
+                <LastName>Garcia</LastName>
+                <Suffix>Jr.</Suffix>
+            </Name>
+            <DateOfBirth>1990-11-25</DateOfBirth>
+            <Gender>Female</Gender>
+            <MaritalStatus>Married</MaritalStatus>
+        </PersonalInfo>
+        <ContactInformation>
+            <PrimaryAddress>
+                <Street>456 Oak Avenue</Street>
+                <Apartment>Apt 3B</Apartment>
+                <City>Cambridge</City>
+                <State>MA</State>
+                <ZipCode>02139</ZipCode>
+                <Country>USA</Country>
+            </PrimaryAddress>
+            <PhoneNumbers>
+                <Phone type="Home">617-555-1234</Phone>
+                <Phone type="Mobile">617-555-5678</Phone>
+                <Phone type="Work">617-555-9012</Phone>
+            </PhoneNumbers>
+            <EmailAddresses>
+                <Email type="Personal">maria.garcia@email.com</Email>
+            </EmailAddresses>
+        </ContactInformation>
+        <EmergencyContact>
+            <Name>Carlos Garcia</Name>
+            <Relationship>Spouse</Relationship>
+            <Phone>617-555-5678</Phone>
+        </EmergencyContact>
+        <Insurance>
+            <Primary>
+                <InsuranceCompany>Blue Cross Blue Shield</InsuranceCompany>
+                <PolicyNumber>BCBS-123456789</PolicyNumber>
+                <GroupNumber>GRP-98765</GroupNumber>
+                <SubscriberName>Maria Garcia</SubscriberName>
+            </Primary>
+        </Insurance>
+        <Demographics>
+            <Race>Hispanic or Latino</Race>
+            <Ethnicity>Mexican</Ethnicity>
+            <PreferredLanguage>English</PreferredLanguage>
+            <SecondaryLanguage>Spanish</SecondaryLanguage>
+        </Demographics>
+    </Patient>
+</PatientDemographics>

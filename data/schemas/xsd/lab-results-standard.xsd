@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="qualified">
+    
+    <!-- Simplified Lab Results Standard Schema -->
+    
+    <xs:element name="LabReport">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="ReportHeader" type="ReportHeaderType"/>
+                <xs:element name="Patient" type="PatientType"/>
+                <xs:element name="OrderingProvider" type="ProviderType" minOccurs="0"/>
+                <xs:element name="Tests" type="TestsType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    
+    <xs:complexType name="ReportHeaderType">
+        <xs:sequence>
+            <xs:element name="ReportID" type="xs:string"/>
+            <xs:element name="ReportDate" type="xs:dateTime"/>
+            <xs:element name="LabSystem" type="xs:string"/>
+            <xs:element name="Status" type="ReportStatusType"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:simpleType name="ReportStatusType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Preliminary"/>
+            <xs:enumeration value="Final"/>
+            <xs:enumeration value="Corrected"/>
+            <xs:enumeration value="Cancelled"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+    <xs:complexType name="PatientType">
+        <xs:sequence>
+            <xs:element name="PatientID" type="xs:string"/>
+            <xs:element name="FirstName" type="xs:string"/>
+            <xs:element name="LastName" type="xs:string"/>
+            <xs:element name="DateOfBirth" type="xs:date"/>
+            <xs:element name="Gender" type="GenderType"/>
+            <xs:element name="SSN" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:simpleType name="GenderType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="M"/>
+            <xs:enumeration value="F"/>
+            <xs:enumeration value="O"/>
+            <xs:enumeration value="U"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+    <xs:complexType name="ProviderType">
+        <xs:sequence>
+            <xs:element name="ProviderID" type="xs:string"/>
+            <xs:element name="Name" type="xs:string"/>
+            <xs:element name="NPI" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:complexType name="TestsType">
+        <xs:sequence>
+            <xs:element name="Test" type="TestType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:complexType name="TestType">
+        <xs:sequence>
+            <xs:element name="TestCode" type="xs:string"/>
+            <xs:element name="TestName" type="xs:string"/>
+            <xs:element name="CollectionDate" type="xs:dateTime"/>
+            <xs:element name="ResultDate" type="xs:dateTime" minOccurs="0"/>
+            <xs:element name="Results" type="ResultsType"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:complexType name="ResultsType">
+        <xs:sequence>
+            <xs:element name="Result" type="ResultType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:complexType name="ResultType">
+        <xs:sequence>
+            <xs:element name="Component" type="xs:string"/>
+            <xs:element name="Value" type="xs:string"/>
+            <xs:element name="Unit" type="xs:string"/>
+            <xs:element name="ReferenceRange" type="xs:string" minOccurs="0"/>
+            <xs:element name="Status" type="ResultStatusType"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:simpleType name="ResultStatusType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Normal"/>
+            <xs:enumeration value="Abnormal"/>
+            <xs:enumeration value="High"/>
+            <xs:enumeration value="Low"/>
+            <xs:enumeration value="Critical"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+</xs:schema>

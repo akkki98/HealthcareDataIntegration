@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://quest.com/lab/results"
+           xmlns:quest="http://quest.com/lab/results"
+           elementFormDefault="qualified">
+    
+    <!-- Root element for Quest lab results -->
+    <xs:element name="LabResults">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="LabResult" type="quest:LabResultType" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    
+    <!-- Quest Lab Result Type -->
+    <xs:complexType name="LabResultType">
+        <xs:sequence>
+            <xs:element name="ResultId" type="xs:string"/>
+            <xs:element name="PatientId" type="xs:string"/>
+            <xs:element name="Patient" type="quest:PatientType"/>
+            <xs:element name="OrderingProvider" type="quest:ProviderType"/>
+            <xs:element name="CollectionDate" type="xs:dateTime"/>
+            <xs:element name="ReportDate" type="xs:dateTime"/>
+            <xs:element name="TestCode" type="xs:string"/>
+            <xs:element name="TestName" type="xs:string"/>
+            <xs:element name="TestResults" type="quest:TestResultsType"/>
+            <xs:element name="Comments" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Patient Type -->
+    <xs:complexType name="PatientType">
+        <xs:sequence>
+            <xs:element name="FirstName" type="xs:string"/>
+            <xs:element name="LastName" type="xs:string"/>
+            <xs:element name="DateOfBirth" type="xs:date"/>
+            <xs:element name="Gender" type="quest:GenderType"/>
+            <xs:element name="Address" type="quest:AddressType" minOccurs="0"/>
+            <xs:element name="Phone" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Provider Type -->
+    <xs:complexType name="ProviderType">
+        <xs:sequence>
+            <xs:element name="ProviderId" type="xs:string"/>
+            <xs:element name="Name" type="xs:string"/>
+            <xs:element name="NPI" type="xs:string" minOccurs="0"/>
+            <xs:element name="Address" type="quest:AddressType" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Address Type -->
+    <xs:complexType name="AddressType">
+        <xs:sequence>
+            <xs:element name="Street" type="xs:string"/>
+            <xs:element name="City" type="xs:string"/>
+            <xs:element name="State" type="xs:string"/>
+            <xs:element name="ZipCode" type="xs:string"/>
+            <xs:element name="Country" type="xs:string" default="USA"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Test Results Type -->
+    <xs:complexType name="TestResultsType">
+        <xs:sequence>
+            <xs:element name="Test" type="quest:TestType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Individual Test Type -->
+    <xs:complexType name="TestType">
+        <xs:sequence>
+            <xs:element name="TestName" type="xs:string"/>
+            <xs:element name="LoincCode" type="xs:string"/>
+            <xs:element name="Value" type="xs:string"/>
+            <xs:element name="Units" type="xs:string" minOccurs="0"/>
+            <xs:element name="Flag" type="quest:FlagType" minOccurs="0"/>
+            <xs:element name="ReferenceRange" type="quest:ReferenceRangeType" minOccurs="0"/>
+            <xs:element name="Status" type="quest:TestStatusType" default="Final"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Reference Range Type -->
+    <xs:complexType name="ReferenceRangeType">
+        <xs:sequence>
+            <xs:element name="Low" type="xs:decimal" minOccurs="0"/>
+            <xs:element name="High" type="xs:decimal" minOccurs="0"/>
+            <xs:element name="Text" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <!-- Gender enumeration -->
+    <xs:simpleType name="GenderType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="M"/>
+            <xs:enumeration value="F"/>
+            <xs:enumeration value="U"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+    <!-- Flag enumeration -->
+    <xs:simpleType name="FlagType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="N"/>  <!-- Normal -->
+            <xs:enumeration value="H"/>  <!-- High -->
+            <xs:enumeration value="L"/>  <!-- Low -->
+            <xs:enumeration value="A"/>  <!-- Abnormal -->
+        </xs:restriction>
+    </xs:simpleType>
+    
+    <!-- Test Status enumeration -->
+    <xs:simpleType name="TestStatusType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Final"/>
+            <xs:enumeration value="Preliminary"/>
+            <xs:enumeration value="Corrected"/>
+            <xs:enumeration value="Cancelled"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+</xs:schema>

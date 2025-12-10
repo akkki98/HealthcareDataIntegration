@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LabCorpReport xmlns="http://labcorp.com/results/v2">
+    <Header>
+        <AccessionNumber>LC20241210001</AccessionNumber>
+        <TestDate>2024-12-10</TestDate>
+        <ReportStatus>Final</ReportStatus>
+        <Laboratory>
+            <LabID>LC-BOSTON-01</LabID>
+            <LabName>LabCorp Boston Center</LabName>
+        </Laboratory>
+    </Header>
+    <PatientInfo>
+        <MRN>MRN789012</MRN>
+        <Name>
+            <Given>Jane</Given>
+            <Family>Smith</Family>
+        </Name>
+        <BirthDate>1975-08-22</BirthDate>
+        <Sex>F</Sex>
+        <ContactDetails>
+            <Phone>617-555-0123</Phone>
+            <Email>jane.smith@email.com</Email>
+        </ContactDetails>
+    </PatientInfo>
+    <Provider>
+        <ID>PRV002</ID>
+        <FullName>Dr. Michael Chen</FullName>
+        <NPINumber>9876543210</NPINumber>
+        <Department>Cardiology</Department>
+    </Provider>
+    <LabResults>
+        <Panel>
+            <PanelCode>LIPID</PanelCode>
+            <PanelName>Lipid Panel</PanelName>
+            <CollectedDateTime>2024-12-09T14:30:00</CollectedDateTime>
+            <CompletedDateTime>2024-12-10T08:00:00</CompletedDateTime>
+            <Observations>
+                <Observation>
+                    <ObsCode>CHOL</ObsCode>
+                    <ObsName>Total Cholesterol</ObsName>
+                    <ObsValue>195</ObsValue>
+                    <ObsUnit>mg/dL</ObsUnit>
+                    <RefRange>&lt;200</RefRange>
+                    <Flag>N</Flag>
+                </Observation>
+                <Observation>
+                    <ObsCode>HDL</ObsCode>
+                    <ObsName>HDL Cholesterol</ObsName>
+                    <ObsValue>55</ObsValue>
+                    <ObsUnit>mg/dL</ObsUnit>
+                    <RefRange>&gt;40</RefRange>
+                    <Flag>N</Flag>
+                </Observation>
+                <Observation>
+                    <ObsCode>LDL</ObsCode>
+                    <ObsName>LDL Cholesterol</ObsName>
+                    <ObsValue>120</ObsValue>
+                    <ObsUnit>mg/dL</ObsUnit>
+                    <RefRange>&lt;130</RefRange>
+                    <Flag>N</Flag>
+                </Observation>
+                <Observation>
+                    <ObsCode>TRIG</ObsCode>
+                    <ObsName>Triglycerides</ObsName>
+                    <ObsValue>100</ObsValue>
+                    <ObsUnit>mg/dL</ObsUnit>
+                    <RefRange>&lt;150</RefRange>
+                    <Flag>N</Flag>
+                </Observation>
+            </Observations>
+        </Panel>
+    </LabResults>
+</LabCorpReport>
